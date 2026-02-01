@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Rayyy 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffe4ef, #fff);
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  padding: 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.9);
+  max-width: 430px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 22px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  animation: fadeIn 1.2s ease;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  color: #c9184a;
+}
+
+p {
+  font-size: 1em;
+  line-height: 1.6;
+}
+
+.photos img {
+  width: 100%;
+  border-radius: 18px;
+  margin: 10px 0;
+}
+
+.buttons {
+  margin-top: 20px;
+  position: relative;
+  height: 120px;
+}
+
+button {
+  padding: 12px 24px;
+  font-size: 1em;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  position: absolute;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#no {
+  background: #e0e0e0;
+  color: #444;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hidden {
+  display: none;
+}
+
+/* floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 22px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SONG (YouTube embed) -->
+<iframe id="song"
+src="https://www.youtube.com/embed/G3ziBOOche4?start=25&autoplay=1&mute=1"
+allow="autoplay; encrypted-media"
+style="display:none;"></iframe>
+
+<div class="container">
+
+<div class="card" id="mainCard">
+  <h1>For Rayyy 💕</h1>
+
+  <p>
+    Every moment with you feels like a melody…  
+    brighter, softer, more beautiful.  
+    I want today to be *ours* forever 💗
+  </p>
+
+  <div class="photos">
+    <img src="photo1.jpg" alt="You Two">
+    <img src="photo2.jpg" alt="You Two">
+    <img src="photo3.jpg" alt="You Two">
+  </div>
+
+  <h1>Will you be my Valentine? 🌹</h1>
+
+  <div class="buttons">
+    <button id="yes" onclick="sayYes()">Yes 💖</button>
+    <button id="no" onmouseover="moveNo()">No 🙈</button>
+  </div>
+</div>
+
+<div class="card hidden" id="yesCard">
+  <h1>YAYYY 💘</h1>
+  <p>
+    You just made my heart so happy.  
+    Happy Valentine’s Day, my love 💕
+  </p>
+</div>
+
+</div>
+
+<script>
+function sayYes() {
+  document.getElementById("mainCard").classList.add("hidden");
+  document.getElementById("yesCard").classList.remove("hidden");
+}
+
+function moveNo() {
+  const no = document.getElementById("no");
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 60;
+  no.style.transform = "translate(" + x + "px," + y + "px)";
+}
+
+/* floating hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 500);
+</script>
+
+</body>
+</html>
